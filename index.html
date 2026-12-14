@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaKisan AI | Smart Farming Revolution</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#071812;
+  --panel:#10271d;
+  --panel2:#153326;
+  --green:#b7f36b;
+  --mint:#6de5a0;
+  --white:#f3f8f1;
+  --muted:#a0b7a7;
+  --border:rgba(255,255,255,.1);
+}
+
+* {margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a {text-decoration:none;color:inherit}
+button {font:inherit;cursor:pointer}
+
+nav {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 7%;
+  background:rgba(7,24,18,.86);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo {
+  font-family:'Space Grotesk';
+  font-size:22px;
+  font-weight:700;
+  color:var(--green);
+}
+
+.logo span {color:white}
+
+.navlinks {display:flex;gap:25px;align-items:center}
+.navlinks a {font-size:13px;color:#c5d5c9;transition:.3s}
+.navlinks a:hover {color:var(--green)}
+
+.navbtn,.primary {
+  background:var(--green);
+  color:#10251a;
+  padding:12px 19px;
+  border-radius:30px;
+  font-weight:800;
+  border:0;
+  transition:.3s;
+}
+
+.navbtn:hover,.primary:hover {transform:translateY(-3px);box-shadow:0 8px 30px #b7f36b44}
+
+section {padding:105px 8%;scroll-margin-top:65px}
+
+.hero {
+  min-height:100vh;
+  padding-top:140px;
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:45px;
+  align-items:center;
+  background:
+    radial-gradient(ellipse at 80% 40%,#1a5734 0%,transparent 48%),
+    radial-gradient(ellipse at 10% 90%,#123a27 0%,transparent 40%);
+}
+
+.eyebrow {
+  display:inline-block;
+  color:var(--green);
+  background:#b7f36b16;
+  border:1px solid #b7f36b45;
+  border-radius:30px;
+  padding:9px 15px;
+  font-size:12px;
+  letter-spacing:1px;
+  margin-bottom:22px;
+}
+
+h1,h2,h3 {font-family:'Space Grotesk',sans-serif}
+.hero h1 {font-size:clamp(42px,6vw,76px);line-height:1.06;letter-spacing:-3px}
+.hero h1 span {color:var(--green)}
+.hero p {color:var(--muted);font-size:16px;line-height:1.9;margin:24px 0}
+.hero-actions {display:flex;gap:14px;flex-wrap:wrap}
+
+.secondary {
+  padding:12px 20px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  color:white;
+  background:#ffffff09;
+}
+
+.secondary:hover {border-color:var(--green);color:var(--green)}
+
+.hero-stats {display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}
+.hero-stats strong {display:block;font-size:25px;color:var(--green)}
+.hero-stats small {color:var(--muted)}
+
+.scene-wrap {
+  position:relative;
+  min-height:440px;
+  background:linear-gradient(145deg,#163d2a,#0b2118);
+  border:1px solid #a8e98a35;
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 30px 90px #0007;
+}
+
+#farm3d {width:100%;height:440px;display:block}
+.scene-label {
+  position:absolute;top:18px;left:20px;
+  background:#071812bb;padding:10px 14px;
+  border-radius:20px;font-size:11px;color:var(--green);
+  border:1px solid #b7f36b55;
+}
+.scene-help {
+  position:absolute;bottom:16px;left:0;right:0;
+  text-align:center;color:#c2d5c8;font-size:11px;
+  pointer-events:none;
+}
+
+.section-head {max-width:720px;margin-bottom:45px}
+.section-head .eyebrow {margin-bottom:15px}
+.section-head h2 {font-size:clamp(30px,4vw,48px);margin-bottom:16px}
+.section-head p {color:var(--muted);line-height:1.8}
+
+.highlight {color:var(--green)}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.card {
+  background:linear-gradient(145deg,#153326,#0d2119);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:27px;
+  transition:.3s;
+}
+
+.card:hover {transform:translateY(-7px);border-color:#b7f36b77}
+.card-icon {font-size:30px;margin-bottom:20px}
+.card h3 {font-size:20px;margin-bottom:12px}
+.card p {font-size:14px;color:var(--muted);line-height:1.8}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center;
+}
+
+.about-visual {
+  min-height:360px;
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 50% 40%,#4caa65 0%,transparent 32%),
+    linear-gradient(145deg,#173f2b,#0a2017);
+  border:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:115px;
+  position:relative;
+  overflow:hidden;
+}
+
+.about-visual:after {
+  content:"";
+  position:absolute;
+  width:260px;height:260px;
+  border:1px solid #b7f36b55;
+  border-radius:50%;
+}
+
+.about-copy p {color:var(--muted);line-height:1.9;margin:18px 0}
+.check {color:var(--green);margin:12px 0;font-size:14px}
+
+.steps {display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.step {
+  padding:22px 16px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:17px;
+}
+.step b {color:var(--green);font-size:25px}
+.step h3 {font-size:16px;margin:15px 0 9px}
+.step p {font-size:12px;line-height:1.7;color:var(--muted)}
+
+.dashboard {
+  background:linear-gradient(145deg,#102c20,#0b1c15);
+  border:1px solid var(--border);
+  border-radius:25px;
+  padding:28px;
+}
+
+.dash-top {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.live {color:var(--mint);font-size:12px}
+.live:before {content:"●";margin-right:8px}
+
+.metrics {display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.metric {
+  background:#ffffff08;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+}
+.metric small {color:var(--muted)}
+.metric strong {display:block;font-size:30px;margin:12px 0;color:var(--green)}
+.metric span {font-size:11px;color:var(--muted)}
+
+.progress {height:7px;background:#ffffff18;border-radius:20px;margin-top:12px;overflow:hidden}
+.progress div {height:100%;background:var(--green);border-radius:20px;transition:width .5s}
+
+.sim-controls {display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.sim-controls button {
+  padding:10px 15px;background:#ffffff0c;
+  color:white;border:1px solid var(--border);border-radius:20px;
+}
+.sim-controls button:hover {border-color:var(--green)}
+
+.component-list {display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.component {
+  display:flex;gap:17px;align-items:flex-start;
+  padding:22px;background:var(--panel);
+  border:1px solid var(--border);border-radius:17px;
+}
+.component .emoji {font-size:30px}
+.component p {font-size:13px;color:var(--muted);line-height:1.7;margin-top:7px}
+
+.benefits {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.benefit {
+  text-align:center;padding:25px 15px;
+  border-radius:18px;background:#153326;border:1px solid var(--border);
+}
+.benefit strong {display:block;color:var(--green);font-size:32px;margin:12px}
+
+.ai-box {
+  background:linear-gradient(130deg,#183e2b,#10271d);
+  border:1px solid #b7f36b55;
+  padding:35px;border-radius:24px;
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;
+}
+.ai-box p {color:var(--muted);line-height:1.8;margin-top:15px}
+.chat {
+  background:#071812;border:1px solid var(--border);
+  border-radius:17px;padding:17px;
+}
+.chat-output {
+  min-height:115px;color:#d9e9dd;font-size:13px;
+  line-height:1.8;white-space:pre-wrap;
+}
+.chat-row {display:flex;gap:8px;margin-top:12px}
+.chat-row input {
+  min-width:0;flex:1;padding:12px;border-radius:10px;
+  background:#153326;border:1px solid var(--border);color:white;
+}
+.chat-row button {padding:10px 15px;border:0;border-radius:10px;background:var(--green);font-weight:bold}
+
+footer {
+  padding:45px 8%;border-top:1px solid var(--border);
+  color:var(--muted);display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+}
+footer strong {color:var(--green)}
+
+@media(max-width:900px) {
+  .hero,.about-grid,.ai-box {grid-template-columns:1fr}
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .steps {grid-template-columns:repeat(2,1fr)}
+  .metrics,.benefits {grid-template-columns:repeat(2,1fr)}
+  .navlinks {display:none}
+}
+@media(max-width:550px) {
+  section {padding:75px 6%}
+  nav {padding:16px 6%}
+  .cards,.component-list {grid-template-columns:1fr}
+  .hero {padding-top:120px}
+  .metrics {grid-template-columns:repeat(2,1fr)}
+  .steps {grid-template-columns:1fr}
+  .scene-wrap,#farm3d {min-height:330px;height:330px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">🌱 AquaKisan<span> AI</span></a>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#working">Working</a>
+    <a href="#model">3D Model</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#technology">Technology</a>
+  </div>
+  <a href="#model" class="navbtn">Explore Project ↗</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">🌍 INTELLIGENT WATER & FARM MANAGEMENT</div>
+    <h1>Growing a<br><span>Smarter</span> Future.</h1>
+    <p>
+      Introducing AquaKisan AI — an intelligent farming and water
+      conservation system that combines smart sensors, automatic
+      irrigation and artificial intelligence to help create a more
+      sustainable agricultural future.
+    </p>
+    <div class="hero-actions">
+      <a href="#model" class="primary">Explore 3D Model ↗</a>
+      <a href="#about" class="secondary">Discover the Project</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>AI</strong><small>Smart Assistance</small></div>
+      <div><strong>IoT</strong><small>Sensor Monitoring</small></div>
+      <div><strong>24/7</strong><small>System Concept</small></div>
+    </div>
+  </div>
+
+  <div class="scene-wrap">
+    <div class="scene-label">✦ AQUAKISAN 3D FARM</div>
+    <canvas id="farm3d"></canvas>
+    <div class="scene-help">Drag to rotate · Scroll to zoom · Explore the smart farm</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual">🌾💧</div>
+    <div class="about-copy">
+      <div class="eyebrow">ABOUT OUR INNOVATION</div>
+      <h2>Technology meets <span class="highlight">Agriculture.</span></h2>
+      <p>
+        Water scarcity and inefficient irrigation are major challenges
+        in agriculture. Farmers need better ways to monitor soil
+        conditions and manage the water available to them.
+      </p>
+      <p>
+        AquaKisan AI is a smart farming concept designed to collect
+        rainwater, monitor soil moisture, measure tank levels and
+        automatically supply water when crops need it.
+      </p>
+      <div class="check">✓ Intelligent soil moisture monitoring</div>
+      <div class="check">✓ Rainwater collection and storage</div>
+      <div class="check">✓ Automatic drip irrigation</div>
+      <div class="check">✓ AI-based farming assistance</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" style="background:#0b2118">
+  <div class="section-head">
+    <div class="eyebrow">THE CHALLENGE</div>
+    <h2>Why do we need <span class="highlight">AquaKisan AI?</span></h2>
+    <p>Our project addresses important challenges that affect farming and water management.</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">💧</div>
+      <h3>Water Wastage</h3>
+      <p>Traditional watering methods can supply more water than plants need. Smart monitoring helps make irrigation more controlled.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌱</div>
+      <h3>Unmonitored Soil</h3>
+      <p>Without moisture information, it can be difficult to decide when crops need irrigation.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌧️</div>
+      <h3>Rainwater Loss</h3>
+      <p>Rainwater can be collected and stored for later use instead of allowing it to flow away unused.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORKING -->
+<section id="working">
+  <div class="section-head">
+    <div class="eyebrow">SYSTEM WORKFLOW</div>
+    <h2>How does it <span class="highlight">work?</span></h2>
+    <p>Five connected stages turn collected water into intelligent irrigation.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Rain Collection</h3><p>Rainwater flows from the roof through a gutter and collection pipe.</p></div>
+    <div class="step"><b>02</b><h3>Smart Storage</h3><p>A storage tank holds collected water. A sensor estimates the water level.</p></div>
+    <div class="step"><b>03</b><h3>Soil Monitoring</h3><p>A soil moisture sensor measures the moisture level near the plants.</p></div>
+    <div class="step"><b>04</b><h3>Smart Irrigation</h3><p>The ESP32 controls a pump to supply water through drip tubing when required.</p></div>
+    <div class="step"><b>05</b><h3>AI Assistance</h3><p>The website displays readings and offers educational farming guidance.</p></div>
+  </div>
+</section>
+
+<!-- 3D MODEL -->
+<section id="model" style="background:#0b2118">
+  <div class="section-head">
+    <div class="eyebrow">INTERACTIVE DIGITAL TWIN</div>
+    <h2>Explore our <span class="highlight">3D Smart Farm.</span></h2>
+    <p>Explore the main parts of AquaKisan AI. Drag the model to rotate and scroll to zoom.</p>
+  </div>
+  <div class="scene-wrap">
+    <div class="scene-label">✦ INTERACTIVE FARM MODEL</div>
+    <canvas id="farm3dLarge"></canvas>
+    <div class="scene-help">Drag to rotate · Scroll to zoom</div>
+  </div>
+  <div class="cards" style="margin-top:25px">
+    <div class="card"><div class="card-icon">🏠</div><h3>Rainwater Roof</h3><p>Collects rainwater and directs it towards the storage tank.</p></div>
+    <div class="card"><div class="card-icon">🛢️</div><h3>Smart Tank</h3><p>Stores collected water and provides tank-level information.</p></div>
+    <div class="card"><div class="card-icon">🚿</div><h3>Drip Irrigation</h3><p>Delivers water near the crop roots through irrigation tubing.</p></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-head">
+    <div class="eyebrow">MONITORING INTERFACE</div>
+    <h2>Smart Farm <span class="highlight">Dashboard.</span></h2>
+    <p>Explore a sample dashboard showing how AquaKisan AI can present sensor information. These sample readings are simulated, not live hardware data.</p>
+  </div>
+  <div class="dashboard">
+    <div class="dash-top">
+      <div><h3>Farm Overview</h3><small style="color:var(--muted)">Demonstration readings</small></div>
+      <div class="live">SIMULATION MODE</div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><small>🌱 Soil Moisture</small><strong id="soil">42%</strong><span>Soil sensor estimate</span><div class="progress"><div id="soilbar" style="width:42%"></div></div></div>
+      <div class="metric"><small>💧 Tank Level</small><strong id="tank">78%</strong><span>Storage estimate</span><div class="progress"><div id="tankbar" style="width:78%"></div></div></div>
+      <div class="metric"><small>⚡ Pump Status</small><strong id="pump" style="font-size:23px">OFF</strong><span>Automatic control example</span></div>
+      <div class="metric"><small>🌿 Farm Health</small><strong id="health">Good</strong><span>Illustrative status</span></div>
+    </div>
+    <div class="sim-controls">
+      <button onclick="simulate()">↻ Generate new readings</button>
+      <button onclick="drySoil()">Test dry soil</button>
+      <button onclick="wetSoil()">Test wet soil</button>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section id="technology" style="background:#0b2118">
+  <div class="section-head">
+    <div class="eyebrow">HARDWARE & SOFTWARE</div>
+    <h2>Technology behind <span class="highlight">the innovation.</span></h2>
+    <p>A combination of electronics, software and intelligent monitoring makes the system possible.</p>
+  </div>
+  <div class="component-list">
+    <div class="component"><div class="emoji">🧠</div><div><h3>ESP32 Microcontroller</h3><p>Reads the sensors, controls the pump and communicates with the website over Wi-Fi.</p></div></div>
+    <div class="component"><div class="emoji">🌱</div><div><h3>Soil Moisture Sensor</h3><p>Estimates the moisture level in the soil so irrigation decisions can be made.</p></div></div>
+    <div class="component"><div class="emoji">💧</div><div><h3>Water Level Sensor</h3><p>Measures the approximate amount of water available in the storage tank.</p></div></div>
+    <div class="component"><div class="emoji">⚙️</div><div><h3>Pump Controller</h3><p>Uses a suitable driver module to switch the low-voltage water pump.</p></div></div>
+    <div class="component"><div class="emoji">🌊</div><div><h3>Drip Irrigation Pipes</h3><p>Carry water from the tank towards the crop rows.</p></div></div>
+    <div class="component"><div class="emoji">💻</div><div><h3>Digital Website</h3><p>Displays readings, explains the system and provides a farming assistance interface.</p></div></div>
+  </div>
+</section>
+
+<!-- AI -->
+<section id="ai">
+  <div class="ai-box">
+    <div>
+      <div class="eyebrow">KISANMITRA AI</div>
+      <h2>Meet your <span class="highlight">smart farm assistant.</span></h2>
+      <p>
+        KisanMitra AI is the proposed digital assistant of AquaKisan.
+        It can explain soil moisture, irrigation, rainwater harvesting
+        and basic farming concepts. This standalone page includes a
+        simple educational sample assistant.
+      </p>
+    </div>
+    <div class="chat">
+      <div style="color:var(--green);font-weight:bold;margin-bottom:15px">🌿 KisanMitra Assistant</div>
+      <div class="chat-output" id="chatOutput">Hello! I am KisanMitra. Ask me about smart irrigation, soil moisture or rainwater harvesting.</div>
+      <div class="chat-row">
+        <input id="question" placeholder="Ask a farming question..." onkeydown="if(event.key==='Enter')askAI()">
+        <button onclick="askAI()">Send</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits" style="background:#0b2118">
+  <div class="section-head">
+    <div class="eyebrow">OUR IMPACT</div>
+    <h2>Building a <span class="highlight">sustainable future.</span></h2>
+    <p>AquaKisan AI demonstrates how connected technology can support responsible water use and farming.</p>
+  </div>
+  <div class="benefits">
+    <div class="benefit"><div>💧</div><strong>Water</strong><p>More informed water management</p></div>
+    <div class="benefit"><div>🌾</div><strong>Farming</strong><p>Moisture-based irrigation</p></div>
+    <div class="benefit"><div>🌍</div><strong>Environment</strong><p>Rainwater collection awareness</p></div>
+    <div class="benefit"><div>🤖</div><strong>Technology</strong><p>AI and IoT learning</p></div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <div class="section-head">
+    <div class="eyebrow">WHAT COMES NEXT?</div>
+    <h2>The future of <span class="highlight">AquaKisan AI.</span></h2>
+    <p>The project can be expanded with additional sensors, intelligent recommendations and remote monitoring.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🌦️</div><h3>Weather Integration</h3><p>Use weather forecasts to help plan irrigation more effectively.</p></div>
+    <div class="card"><div class="card-icon">📱</div><h3>Mobile Application</h3><p>Provide a convenient way to view farm information on mobile devices.</p></div>
+    <div class="card"><div class="card-icon">🧪</div><h3>Advanced Sensors</h3><p>Add temperature, humidity and other suitable agricultural sensors.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div><strong>🌱 AquaKisan AI</strong><p style="margin-top:8px">Smart Water. Smart Farming. Sustainable Future.</p></div>
+  <div>Student Innovation Project · 2026</div>
+</footer>
+
+<script>
+// 3D SMART FARM MODEL
+function createFarm(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas || !window.THREE) return;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x102d20);
+
+  const camera = new THREE.PerspectiveCamera(
+    45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000
+  );
+  camera.position.set(8,7,10);
+
+  const renderer = new THREE.WebGLRenderer({canvas,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+  renderer.shadowMap.enabled = true;
+
+  scene.add(new THREE.AmbientLight(0xffffff,0.7));
+  const light = new THREE.DirectionalLight(0xffffff,1.2);
+  light.position.set(5,10,7);
+  light.castShadow = true;
+  scene.add(light);
+
+  function material(color) {
+    return new THREE.MeshStandardMaterial({color,roughness:.8});
+  }
+
+  function box(x,y,z,w,h,d,color) {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(w,h,d),material(color)
+    );
+    mesh.position.set(x,y,z);
+    mesh.castShadow=true;
+    mesh.receiveShadow=true;
+    scene.add(mesh);
+    return mesh;
+  }
+
+  function cylinder(x,y,z,r,h,color) {
+    const mesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(r,r,h,24),material(color)
+    );
+    mesh.position.set(x,y,z);
+    mesh.castShadow=true;
+    scene.add(mesh);
+    return mesh;
+  }
+
+  // Farm platform
+  box(0,-.25,0,9,.35,6,0x39734b);
+  box(0,-.06,0,8.7,.05,5.7,0x795b37);
+
+  // House
+  box(-2.8,.65,-1.5,1.8,1.4,1.6,0xf1d6a5);
+  const roof1=box(-2.8,1.55,-1.5,2,.16,1.05,0x9d4938);
+  roof1.rotation.z=-.45;
+  const roof2=box(-2.8,1.55,-1.5,2,.16,1.05,0xb65b43);
+  roof2.rotation.z=.45;
+  box(-2.8,.4,-.68,.45,.9,.08,0x66402b);
+
+  // Collection gutter and pipe
+  box(-2.0,1.35,-.8,.12,.12,1,0x66c9ed);
+  box(-1.35,.8,-.5,.10,1,.10,0x66c9ed);
+
+  // Tank
+  cylinder(-.65,.85,-.5,.65,1.65,0x258ec0);
+  cylinder(-.65,1.7,-.5,.65,.08,0x9ce4fa);
+  cylinder(-.65,.5,-.5,.67,.08,0x176b9b);
+
+  // Water tank pipe
+  box(.15,.35,-.5,1.2,.10,.10,0x52c8e8);
+
+  // Irrigation field
+  box(2.0,.02,0,3.5,.1,4.4,0x62482e);
+
+  // Crop rows and plants
+  for(let row=0;row<3;row++){
+    const z=-1.35+row*1.35;
+    box(2,.12,z,3.2,.08,.12,0x3d9c60);
+    for(let i=0;i<5;i++){
+      const x=.65+i*.65;
+      cylinder(x,.43,z,.09,.65,0x399b4e);
+      const leaves=new THREE.Mesh(
+        new THREE.SphereGeometry(.23,12,12),
+        material(0x8ddd5e)
+      );
+      leaves.position.set(x,.78,z);
+      leaves.scale.set(1,.7,1);
+      scene.add(leaves);
+    }
+  }
+
+  // Irrigation pipe
+  box(2,.3,-2,3.4,.09,.09,0x50c5e7);
+
+  // Control station
+  box(.2,.28,2.1,.9,.45,.75,0x263b3d);
+  box(.2,.53,2.1,.5,.08,.4,0x82d7a1);
+
+  // Solar panel
+  const panel=box(-3.7,.2,1.4,1.2,.09,.8,0x183f80);
+  panel.rotation.x=-.25;
+  for(let i=0;i<3;i++){
+    box(-4.05+i*.35,.27,1.4,.025,.025,.8,0x9cc8f8);
+  }
+
+  // Decorative trees
+  for(let i=0;i<5;i++){
+    const x=-4+i*2;
+    if(x>-3 && x<-.5) continue;
+    cylinder(x,.4,2.3,.08,.8,0x74512d);
+    const crown=new THREE.Mesh(
+      new THREE.SphereGeometry(.42,12,12),
+      material(0x32834a)
+    );
+    crown.position.set(x,.95,2.3);
+    scene.add(crown);
+  }
+
+  // Ground grid
+  const grid=new THREE.GridHelper(12,12,0x5b9a6b,0x315b42);
+  grid.position.y=-.06;
+  scene.add(grid);
+
+  // Simple drag and zoom controls
+  let dragging=false,lastX=0,lastY=0;
+  let rotation=0,tilt=0.65,distance=12;
+
+  canvas.addEventListener('pointerdown',e=>{
+    dragging=true;lastX=e.clientX;lastY=e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointerup',()=>dragging=false);
+  canvas.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    rotation+=(e.clientX-lastX)*.008;
+    tilt=Math.max(.2,Math.min(1.3,tilt+(e.clientY-lastY)*.005));
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  canvas.addEventListener('wheel',e=>{
+    distance=Math.max(8,Math.min(22,distance+e.deltaY*.012));
+    e.preventDefault();
+  },{passive:false});
+
+  function animate(){
+    requestAnimationFrame(animate);
+    camera.position.set(
+      Math.sin(rotation)*distance,
+      distance*Math.sin(tilt)*.55,
+      Math.cos(rotation)*distance
+    );
+    camera.lookAt(0,.5,0);
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    if(!w||!h)return;
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h,false);
+  });
+}
+
+createFarm('farm3d');
+createFarm('farm3dLarge');
+
+// DEMONSTRATION DASHBOARD
+let soilValue=42;
+let tankValue=78;
+
+function updateDashboard(){
+  document.getElementById('soil').textContent=soilValue+'%';
+  document.getElementById('tank').textContent=tankValue+'%';
+  document.getElementById('soilbar').style.width=soilValue+'%';
+  document.getElementById('tankbar').style.width=tankValue+'%';
+
+  const pump=soilValue<35 && tankValue>10;
+  document.getElementById('pump').textContent=pump?'ON':'OFF';
+  document.getElementById('health').textContent=
+    soilValue<25?'Needs Water':soilValue>85?'Very Wet':'Good';
+}
+
+function simulate(){
+  soilValue=Math.floor(20+Math.random()*65);
+  tankValue=Math.floor(30+Math.random()*65);
+  updateDashboard();
+}
+function drySoil(){soilValue=18;updateDashboard()}
+function wetSoil(){soilValue=75;updateDashboard()}
+updateDashboard();
+
+// EDUCATIONAL SAMPLE CHATBOT
+function askAI(){
+  const input=document.getElementById('question');
+  const output=document.getElementById('chatOutput');
+  const q=input.value.toLowerCase().trim();
+  if(!q)return;
+
+  let answer;
+  if(q.includes('rain')){
+    answer='Rainwater harvesting collects rain from rooftops and stores it for later use. AquaKisan directs collected water into a storage tank.';
+  } else if(q.includes('soil') || q.includes('moisture')){
+    answer='A soil moisture sensor estimates how much water is present in soil. AquaKisan uses this reading to help decide when irrigation is needed.';
+  } else if(q.includes('pump') || q.includes('irrigation')){
+    answer='The ESP32 can control a suitable pump driver. When soil moisture is low and enough water is available, the system can activate irrigation.';
+  } else if(q.includes('esp32')){
+    answer='ESP32 is a Wi-Fi-enabled microcontroller. It reads sensors, controls the pump and sends readings to the website.';
+  } else if(q.includes('water')){
+    answer='AquaKisan collects rainwater, stores it in a tank and uses sensor-guided irrigation to manage the available water.';
+  } else if(q.includes('ai')){
+    answer='AI can help explain sensor readings and provide farming guidance. This sample assistant uses prepared educational responses, not a live AI service.';
+  } else {
+    answer='AquaKisan AI combines rainwater harvesting, soil monitoring, automatic irrigation and digital farming assistance. Try asking about rainwater, soil moisture, the pump or ESP32.';
+  }
+
+  output.textContent='You: '+input.value+'\n\nKisanMitra: '+answer;
+  input.value='';
+}
+</script>
+
+</body>
+</html>
